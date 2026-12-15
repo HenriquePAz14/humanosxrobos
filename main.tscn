@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bvpqr4a03ipft" path="res://scripts/area_2d.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bad1ymrka1v04" path="res://network_player.tscn" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://dcyx24herlmx2" path="res://obj_task.gd" id="13_ycdy4"]
+[ext_resource type="PackedScene" path="res://lobby.tscn" id="14_lobby"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(127, 127)
@@ -173,6 +174,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_dg77c")
+
+[node name="lobby" parent="HUD" instance=ExtResource("14_lobby")]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1529166938]
 _spawnable_scenes = PackedStringArray("uid://bad1ymrka1v04")

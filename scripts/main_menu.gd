@@ -1,23 +1,23 @@
 extends Control
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
+@onready var txt_nome: LineEdit = $VBoxContainer/txt_nome
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _pegar_nome() -> void:
+	var nome := txt_nome.text.strip_edges()
+	Networkhandler.nome_local = nome if not nome.is_empty() else "Jogador"
 
 
 func _on_start_pressed() -> void:
-	Networkhandler.start_server()
-	get_tree().change_scene_to_file("res://main.tscn")
+	_pegar_nome()
+	if Networkhandler.start_server() == OK:
+		get_tree().change_scene_to_file("res://main.tscn")
+
 
 func _on_btn_enter_pressed() -> void:
-	Networkhandler.start_client()
-	get_tree().change_scene_to_file("res://main.tscn")
+	_pegar_nome()
+	if Networkhandler.start_client() == OK:
+		get_tree().change_scene_to_file("res://main.tscn")
 
 
 func _on_exit_pressed() -> void:
