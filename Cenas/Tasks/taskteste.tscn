@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c0pjq6c44ukxg"]
+
+[ext_resource type="Script" uid="uid://dlaonkeywsu7k" path="res://scripts/controltask.gd" id="1_pa4ck"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qevp5"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="controltask" type="Control" unique_id=114880252]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pa4ck")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1432917442]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=478692301]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qevp5")
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer" unique_id=1046761517]
+layout_mode = 2
+text = "Conectar com"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=773598621]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Solicitar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=576113153]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Solicitar Conexão"
+
+[node name="Cancelar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1952418258]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Cancelar"
+
+[node name="task" type="CanvasLayer" parent="." unique_id=166756572]
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Solicitar" to="." method="_on_solicitar_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Cancelar" to="." method="_on_cancelar_pressed"]

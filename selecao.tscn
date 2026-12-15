@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://csed823xvqtp7"]
+
+[ext_resource type="Script" uid="uid://cet6woaf3x74q" path="res://scripts/selecao.gd" id="1_1hcjh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a55xq"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hcjh"]
+bg_color = Color(0.16655597, 3.3691526e-06, 0.7492232, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mitmw"]
+bg_color = Color(0.6535611, 0, 0.14274484, 1)
+
+[node name="Control" type="Control" unique_id=181942085]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1hcjh")
+
+[node name="Panel" type="Panel" parent="." unique_id=1482366178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a55xq")
+
+[node name="Label" type="Label" parent="Panel" unique_id=531385433]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.18400002
+anchor_right = 0.5
+anchor_bottom = 0.18400002
+offset_left = -153.0
+offset_top = -25.23201
+offset_right = 153.0
+offset_bottom = 19.76799
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "HUMANO OU ROBÔ"
+horizontal_alignment = 1
+
+[node name="con_robos" type="HBoxContainer" parent="." unique_id=756527354]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="btn_selectrobo" type="Button" parent="con_robos" unique_id=1336288139]
+custom_minimum_size = Vector2(140, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_1hcjh")
+text = "Robô"
+
+[node name="con_humanos" type="HBoxContainer" parent="." unique_id=1150532910]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -35.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="btn_selectbruto" type="Button" parent="con_humanos" unique_id=1941410552]
+custom_minimum_size = Vector2(140, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mitmw")
+text = "BRUTO"
+
+[connection signal="pressed" from="con_robos/btn_selectrobo" to="." method="_on_btn_selectrobo_pressed"]
+[connection signal="pressed" from="con_humanos/btn_selectbruto" to="." method="_on_btn_selectbruto_pressed"]

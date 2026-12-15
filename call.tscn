@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dp4vnwbca78sj"]
+
+[ext_resource type="Script" uid="uid://de31iiqjnwo7c" path="res://controlconnectioncall.gd" id="1_lmd73"]
+
+[node name="Control" type="Control" unique_id=1695117869 node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_right = 112.0
+offset_bottom = 61.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_lmd73")
+label = NodePath("VBoxContainer/Label")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=492215253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=311317977]
+layout_mode = 2
+text = "Alguém ligou"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=357865876]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -33.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 82
+
+[node name="btn_atender" type="Button" parent="HBoxContainer" unique_id=1161075318]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Atender"
+
+[node name="btn_recusar" type="Button" parent="HBoxContainer" unique_id=1671833189]
+layout_mode = 2
+text = "Recusar"

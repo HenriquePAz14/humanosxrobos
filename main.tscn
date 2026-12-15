@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://curqnj8f6eft6"]
+
+[ext_resource type="Script" uid="uid://brg2e1q8821if" path="res://scripts/main.gd" id="1_efxa6"]
+[ext_resource type="Texture2D" uid="uid://sdu4g5gxtlym" path="res://assets/cute-robot-character-by-Vexels.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://ugfhy65iyg5j" path="res://assets/icon.svg" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bm6guo33sm077" path="res://assets/PC _ Computer - Among Us - Backgrounds (The Skeld) - The Skeld_ Cafeteria.png" id="4_1bvp3"]
+[ext_resource type="Shader" uid="uid://cqpjoleocokh6" path="res://main.gdshader" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://bbedtmh6hbhat" path="res://scripts/hud_manager.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://j645u41cmhvl" path="res://scripts/random.gd" id="6_5vw27"]
+[ext_resource type="Script" uid="uid://btudhay41md30" path="res://scripts/random_2.gd" id="7_kek77"]
+[ext_resource type="Script" uid="uid://1xdascsgsrgo" path="res://scripts/hud_task.gd" id="9_dg77c"]
+[ext_resource type="Script" uid="uid://bh67tnitn6saa" path="res://scripts/multiplayer_spawner.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://bvpqr4a03ipft" path="res://scripts/area_2d.gd" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://bad1ymrka1v04" path="res://network_player.tscn" id="11_efxa6"]
+[ext_resource type="Script" uid="uid://dcyx24herlmx2" path="res://obj_task.gd" id="13_ycdy4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(127, 127)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vw27"]
+shader = ExtResource("5_7mycd")
+shader_parameter/outline_color = Color(0, 1, 0, 1)
+shader_parameter/outline_size = 50.0
+shader_parameter/enabled = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(31, 61)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efxa6"]
+shader = ExtResource("5_7mycd")
+shader_parameter/outline_color = Color(0, 1, 0, 1)
+shader_parameter/outline_size = 50.0
+shader_parameter/enabled = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48qg"]
+bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ycdy4"]
+shader = ExtResource("5_7mycd")
+shader_parameter/outline_color = Color(0, 1, 0, 1)
+shader_parameter/outline_size = 50.0
+shader_parameter/enabled = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(73, 48)
+
+[node name="Node2D" type="Node2D" unique_id=1665730073]
+y_sort_enabled = true
+script = ExtResource("1_efxa6")
+
+[node name="mesasla" type="StaticBody2D" parent="." unique_id=2002443837]
+position = Vector2(198, 206)
+collision_layer = 2
+collision_mask = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="mesasla" unique_id=91775754]
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mesasla" unique_id=1837008879]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=505753488]
+z_index = -1
+position = Vector2(211, 79)
+scale = Vector2(0.88431793, 0.81373227)
+texture = ExtResource("4_1bvp3")
+
+[node name="Random" type="CharacterBody2D" parent="." unique_id=1126795729]
+position = Vector2(872, -114)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("6_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Random" unique_id=232037401]
+modulate = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_5vw27")
+scale = Vector2(0.02708334, 0.03385417)
+texture = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Random" unique_id=960154899]
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="Random2" type="CharacterBody2D" parent="." unique_id=1954010018]
+position = Vector2(882, 1)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("7_kek77")
+
+[node name="Sprite2D" type="Sprite2D" parent="Random2" unique_id=1707570531]
+material = SubResource("ShaderMaterial_efxa6")
+scale = Vector2(0.02708334, 0.03385417)
+texture = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Random2" unique_id=1971900723]
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=506087224]
+
+[node name="hud_control" type="Control" parent="HUD" unique_id=2097532498]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1148.0
+offset_bottom = 650.0
+mouse_filter = 2
+script = ExtResource("5_lquwl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/hud_control" unique_id=959977149]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -158.00003
+offset_bottom = 6.534668
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 0.9330012)
+size_flags_vertical = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/hud_control/HBoxContainer" unique_id=1572352495]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="btn_interagir" type="Button" parent="HUD/hud_control/HBoxContainer/MarginContainer" unique_id=1925948250]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ycdy4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_w48qg")
+text = "INTERAGIR(E)"
+
+[node name="MarginContainer2" type="MarginContainer" parent="HUD/hud_control/HBoxContainer" unique_id=1107509968]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="btn_atacar" type="Button" parent="HUD/hud_control/HBoxContainer/MarginContainer2" unique_id=1144378911]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0.6862745)
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dg77c")
+text = "ATACAR(Q)"
+
+[node name="hud_task" type="Control" parent="HUD" unique_id=2138016602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_dg77c")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1529166938]
+_spawnable_scenes = PackedStringArray("uid://bad1ymrka1v04")
+spawn_path = NodePath("..")
+script = ExtResource("10_4c57u")
+network_player = ExtResource("11_efxa6")
+
+[node name="obj_task" type="Area2D" parent="." unique_id=2050375143]
+position = Vector2(47, -302)
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("11_dg77c")
+
+[node name="Sprite2D" type="Sprite2D" parent="obj_task" unique_id=645834041]
+material = SubResource("ShaderMaterial_ycdy4")
+position = Vector2(-1.000003, -4.3749905)
+scale = Vector2(0.40624988, 0.28710946)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj_task" unique_id=1026035833]
+position = Vector2(0.5, 15.5)
+shape = SubResource("RectangleShape2D_efxa6")
+
+[node name="obj_teamswap" type="Area2D" parent="." unique_id=56644112]
+position = Vector2(216, -304)
+script = ExtResource("13_ycdy4")
+
+[node name="Sprite2D" type="Sprite2D" parent="obj_teamswap" unique_id=474486532]
+material = SubResource("ShaderMaterial_ycdy4")
+position = Vector2(-1.000003, -4.3749905)
+scale = Vector2(0.40624988, 0.28710946)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj_teamswap" unique_id=392327424]
+position = Vector2(-0.5, -5)
+shape = SubResource("RectangleShape2D_efxa6")
+
+[connection signal="pressed" from="HUD/hud_control/HBoxContainer/MarginContainer/btn_interagir" to="HUD/hud_control" method="_on_btn_interagir_pressed"]
+[connection signal="pressed" from="HUD/hud_control/HBoxContainer/MarginContainer2/btn_atacar" to="HUD/hud_control" method="_on_btn_atacar_pressed"]
+[connection signal="body_entered" from="obj_task" to="HUD/hud_control" method="_on_obj_task_body_entered"]
+[connection signal="body_entered" from="obj_task" to="obj_task" method="_on_body_entered"]
+[connection signal="body_exited" from="obj_task" to="HUD/hud_control" method="_on_obj_task_body_exited"]
+[connection signal="input_event" from="obj_teamswap" to="obj_teamswap" method="_on_input_event"]
