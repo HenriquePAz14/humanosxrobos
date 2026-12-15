@@ -48,3 +48,6 @@ text = "Atender"
 [node name="btn_recusar" type="Button" parent="HBoxContainer" unique_id=1671833189]
 layout_mode = 2
 text = "Recusar"
+
+[connection signal="pressed" from="HBoxContainer/btn_atender" to="." method="_on_btn_atender_pressed"]
+[connection signal="pressed" from="HBoxContainer/btn_recusar" to="." method="_on_btn_recusar_pressed"]
